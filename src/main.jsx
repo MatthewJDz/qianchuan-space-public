@@ -6,13 +6,15 @@ import matchIcon from './assets/icons/match.svg?url';
 import insightIcon from './assets/icons/insight.svg?url';
 import referenceIcon from './assets/icons/reference.svg?url';
 import calculatorIcon from './assets/icons/calculator.svg?url';
-const toolIcons={creation:creationIcon,match:matchIcon,insight:insightIcon,reference:referenceIcon,calculator:calculatorIcon};
+import xingtuIcon from './assets/icons/xingtu.svg?url';
+const toolIcons={creation:creationIcon,match:matchIcon,insight:insightIcon,reference:referenceIcon,calculator:calculatorIcon,xingtu:xingtuIcon};
 export const tools = [
  {id:'creation',group:'星川工作台',name:'星川创作助手',url:'https://didimarco26.github.io/xingchuan-content-studio/'},
  {id:'match',group:'星川工作台',name:'星川达人优选',url:'https://didimarco26.github.io/xingchuan-match-studio/'},
  {id:'insight',group:'素材工作台',name:'爆款素材洞察',url:'https://804607843-sudo.github.io/'},
  {id:'reference',group:'素材工作台',name:'优质素材参考',url:'https://f732e5d921b4.aime-site.bytedance.net/'},
- {id:'calculator',group:'素材工作台',name:'素材经营计算器',url:'https://804607843-sudo.github.io/material-team-multi-client-calculator/lark-material-team-calculator.html'}
+ {id:'calculator',group:'素材工作台',name:'素材经营计算器',url:'https://804607843-sudo.github.io/material-team-multi-client-calculator/lark-material-team-calculator.html'},
+ {id:'xingtu',group:'星图工作台',name:'星图爆文库',url:'https://bytedance.feishuapp.com/app/app_17kan87x98z/library/xinrui-meizhuang'}
 ];
 function initialId(){return tools.some(t=>t.id===location.hash.slice(1))?location.hash.slice(1):'creation';}
 function ToolFrame({tool,active}){
@@ -32,7 +34,7 @@ export function App(){
   <header className="page-heading"><h1>千川经营小助手（对外测试版）</h1><a href={tool.url} target="_blank" rel="noopener noreferrer" className="open-original" title={`新窗口打开${tool.name}`}>新窗口打开原网页</a></header>
   <div className="workspace flex flex-1 min-h-0">
    <aside className="sidebar shrink-0"><div className="sidebar-note">功能持续更新中···</div><nav role="tablist" aria-label="工作台工具" aria-orientation="vertical">
-    {['星川工作台','素材工作台'].map(group=><div key={group} className="nav-group"><h2>{group}</h2>{tools.filter(t=>t.group===group).map(t=><button key={t.id} ref={e=>tabs.current[t.id]=e} id={`tab-${t.id}`} role="tab" aria-selected={t.id===active} aria-controls={`panel-${t.id}`} tabIndex={t.id===active?0:-1} onClick={()=>select(t.id)} onKeyDown={e=>keyboard(e,tools.indexOf(t))} className="nav-tab w-full text-left rounded-md"><span aria-hidden="true" className="nav-icon" style={{maskImage:`url(${toolIcons[t.id]})`,WebkitMaskImage:`url(${toolIcons[t.id]})`}}/><span>{t.name}</span></button>)}</div>)}
+    {['星川工作台','素材工作台','星图工作台'].map(group=><div key={group} className="nav-group"><h2>{group}</h2>{tools.filter(t=>t.group===group).map(t=><button key={t.id} ref={e=>tabs.current[t.id]=e} id={`tab-${t.id}`} role="tab" aria-selected={t.id===active} aria-controls={`panel-${t.id}`} tabIndex={t.id===active?0:-1} onClick={()=>select(t.id)} onKeyDown={e=>keyboard(e,tools.indexOf(t))} className="nav-tab w-full text-left rounded-md"><span aria-hidden="true" className="nav-icon" style={{maskImage:`url(${toolIcons[t.id]})`,WebkitMaskImage:`url(${toolIcons[t.id]})`}}/><span>{t.name}</span></button>)}</div>)}
    </nav></aside>
    <main className="main-workspace flex flex-col min-w-0 flex-1 bg-white">
     <div className="frames flex-1 min-h-0">{tools.filter(t=>mounted.has(t.id)).map(t=><ToolFrame key={t.id} tool={t} active={active===t.id}/>)}</div>

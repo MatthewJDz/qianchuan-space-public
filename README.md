@@ -1,12 +1,12 @@
-# 千川工作台（对外版）
+# 千川经营小助手（对外测试版）
 
 纯前端的工具整合入口，基于 React 19 + Vite 6 + Tailwind CSS 4 构建，使用 GitHub Pages 公开托管。页面本身不包含登录门禁、后端接口或任何密钥。
 
 ## 功能
 
-- 顶部标题「千川工作台（对外版）」与「新窗口打开原网页」出口
-- 左侧分组导航：星川工作台（2 个工具）、素材工作台（3 个工具）
-- 五个工具以 iframe 方式按需挂载，切换 Tab 时保留已挂载页面状态
+- 顶部标题「千川经营小助手（对外测试版）」与「新窗口打开原网页」出口
+- 左侧分组导航：星川工作台（2 个工具）、素材工作台（3 个工具）、星图工作台（1 个工具）
+- 六个工具以 iframe 方式按需挂载，切换 Tab 时保留已挂载页面状态
 - 支持 Hash 深链接（如 `#insight`）与键盘导航（上下方向键、Home、End）
 - 侧边栏标注「功能持续更新中···」
 
@@ -19,6 +19,7 @@
 | 素材工作台 | 爆款素材洞察 | https://804607843-sudo.github.io/ |
 | 素材工作台 | 优质素材参考 | https://f732e5d921b4.aime-site.bytedance.net/ |
 | 素材工作台 | 素材经营计算器 | https://804607843-sudo.github.io/material-team-multi-client-calculator/lark-material-team-calculator.html |
+| 星图工作台 | 星图爆文库 | https://bytedance.feishuapp.com/app/app_17kan87x98z/library/xinrui-meizhuang |
 
 本仓库只维护整合入口，不修改上述任何工具页面。各工具的访问与嵌入策略由其自身站点决定。
 
