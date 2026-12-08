@@ -31,7 +31,7 @@ export function App(){
  const tool=tools.find(t=>t.id===active);
  const keyboard=(event,index)=>{let next=index;if(event.key==='ArrowDown')next=(index+1)%tools.length;else if(event.key==='ArrowUp')next=(index+tools.length-1)%tools.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=tools.length-1;else return;event.preventDefault();select(tools[next].id);tabs.current[tools[next].id]?.focus();};
  return <div className="app-shell flex flex-col bg-white text-slate-900">
-  <header className="page-heading"><h1>千川经营小助手（对外测试版）</h1><a href={tool.url} target="_blank" rel="noopener noreferrer" className="open-original" title={`新窗口打开${tool.name}`}>新窗口打开原网页</a></header>
+  <header className="page-heading"><h1>代理经营提效工具包（对外测试版）</h1><a href={tool.url} target="_blank" rel="noopener noreferrer" className="open-original" title={`新窗口打开${tool.name}`}>新窗口打开原网页</a></header>
   <div className="workspace flex flex-1 min-h-0">
    <aside className="sidebar shrink-0"><div className="sidebar-note">功能持续更新中···</div><nav role="tablist" aria-label="工作台工具" aria-orientation="vertical">
     {['星川工作台','素材工作台','星图工作台'].map(group=><div key={group} className="nav-group"><h2>{group}</h2>{tools.filter(t=>t.group===group).map(t=><button key={t.id} ref={e=>tabs.current[t.id]=e} id={`tab-${t.id}`} role="tab" aria-selected={t.id===active} aria-controls={`panel-${t.id}`} tabIndex={t.id===active?0:-1} onClick={()=>select(t.id)} onKeyDown={e=>keyboard(e,tools.indexOf(t))} className="nav-tab w-full text-left rounded-md"><span aria-hidden="true" className="nav-icon" style={{maskImage:`url(${toolIcons[t.id]})`,WebkitMaskImage:`url(${toolIcons[t.id]})`}}/><span>{t.name}</span></button>)}</div>)}
